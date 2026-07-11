@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Product } from '@prisma/client'
 
 export default async function CollectionPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params
@@ -29,7 +30,7 @@ export default async function CollectionPage(props: { params: Promise<{ slug: st
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {collection.products.map(product => (
+        {collection.products.map((product: Product) => (
           <Link key={product.id} href={`/products/${product.slug}`} className="group block">
             <div className="relative aspect-[4/5] bg-muted mb-4 overflow-hidden rounded-lg">
                <div className="absolute inset-0 bg-secondary group-hover:scale-105 transition-transform duration-500 flex items-center justify-center text-muted-foreground">
