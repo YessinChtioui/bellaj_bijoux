@@ -28,7 +28,7 @@ export default async function AdminOrdersPage() {
             </tr>
           </thead>
           <tbody className="divide-y">
-            {orders.map((order) => (
+            {orders.map((order: any) => (
               <tr key={order.id} className="hover:bg-muted/50 transition-colors">
                 <td className="px-6 py-4 font-medium">{order.orderNumber}</td>
                 <td className="px-6 py-4">

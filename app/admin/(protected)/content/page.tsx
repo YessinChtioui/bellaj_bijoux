@@ -31,7 +31,7 @@ export default async function AdminContentPage() {
             </tr>
           </thead>
           <tbody className="divide-y">
-            {sections.map((section) => (
+            {sections.map((section: any) => (
               <tr key={section.id} className="hover:bg-muted/50 transition-colors">
                 <td className="px-6 py-4 font-medium capitalize">{section.type.replace('-', ' ')}</td>
                 <td className="px-6 py-4">{section.sortOrder}</td>

@@ -40,7 +40,7 @@ export default async function AdminProductsPage() {
             </tr>
           </thead>
           <tbody className="divide-y">
-            {products.map((product) => (
+            {products.map((product: any) => (
               <tr key={product.id} className="hover:bg-muted/50 transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-4">

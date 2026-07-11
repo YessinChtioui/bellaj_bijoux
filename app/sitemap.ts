@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, updatedAt: true }
   })
 
-  const productUrls = products.map((product) => ({
+  const productUrls = products.map((product: any) => ({
     url: `${baseUrl}/products/${product.slug}`,
     lastModified: product.updatedAt,
     changeFrequency: 'weekly' as const,
@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, updatedAt: true }
   })
 
-  const categoryUrls = categories.map((cat) => ({
+  const categoryUrls = categories.map((cat: any) => ({
     url: `${baseUrl}/categories/${cat.slug}`,
     lastModified: cat.updatedAt,
     changeFrequency: 'weekly' as const,

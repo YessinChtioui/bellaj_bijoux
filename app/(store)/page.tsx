@@ -34,15 +34,14 @@ function FeaturedCategoriesSection({ content, categories }: { content: any, cate
           <p className="text-muted-foreground">{content.subheading}</p>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
-          {categories.map((category) => (
-            <Link key={category.id} href={`/categories/${category.slug}`} className="group block">
-              <div className="relative aspect-square overflow-hidden bg-muted rounded-lg mb-4">
-                <div className="absolute inset-0 bg-secondary group-hover:scale-105 transition-transform duration-500 flex items-center justify-center text-muted-foreground font-medium text-xl">
-                  {category.name}
-                </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {categories.map((category: any) => (
+            <Link key={category.id} href={`/categories/${category.slug}`} className="group block relative aspect-square overflow-hidden rounded-xl">
+              <div className="absolute inset-0 bg-muted group-hover:scale-105 transition-transform duration-500" />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <h3 className="text-white font-heading text-xl md:text-2xl font-bold">{category.name}</h3>
               </div>
-              <h3 className="text-lg font-medium text-center text-foreground group-hover:text-primary transition-colors">{category.name}</h3>
             </Link>
           ))}
         </div>
@@ -85,7 +84,7 @@ export default async function HomePage() {
     orderBy: { sortOrder: 'asc' }
   })
 
-  const hasCategoriesSection = sections.some(s => s.type === 'featured-categories')
+  const hasCategoriesSection = sections.some((s: any) => s.type === 'featured-categories')
   const categories = hasCategoriesSection 
     ? await prisma.category.findMany({ take: 6, orderBy: { sortOrder: 'asc' } })
     : []
