@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
-import { Button } from '@/components/ui/button'
+import { AddToCartButton } from '@/components/cart/AddToCartButton'
 
 export default async function ProductPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params
@@ -34,9 +34,7 @@ export default async function ProductPage(props: { params: Promise<{ slug: strin
             <p>{product.description}</p>
           </div>
 
-          <Button size="lg" className="w-full md:w-auto">
-            Add to Cart
-          </Button>
+          <AddToCartButton product={{ id: product.id, name: product.name, price: Number(product.price) }} />
         </div>
       </div>
     </div>
