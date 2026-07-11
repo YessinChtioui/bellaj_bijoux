@@ -1,0 +1,44 @@
+import { prisma } from '@/lib/prisma'
+import { notFound } from 'next/navigation'
+import { Button } from '@/components/ui/button'
+
+export default async function ProductPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params
+  const slug = params.slug
+
+  const product = await prisma.product.findUnique({
+    where: { slug },
+    include: {
+      category: true,
+      variants: true
+    }
+  })
+
+  if (!product || !product.isActive) notFound()
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="flex flex-col md:flex-row gap-12">
+        <div className="flex-1">
+          <div className="relative aspect-square bg-muted rounded-lg overflow-hidden">
+             <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
+               No Image
+             </div>
+          </div>
+        </div>
+        <div className="flex-1">
+          <h1 className="text-4xl font-heading font-bold text-foreground mb-4">{product.name}</h1>
+          <p className="text-2xl text-muted-foreground mb-6">${Number(product.price).toFixed(2)}</p>
+          
+          <div className="prose prose-sm text-muted-foreground mb-8">
+            <p>{product.description}</p>
+          </div>
+
+          <Button size="lg" className="w-full md:w-auto">
+            Add to Cart
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
