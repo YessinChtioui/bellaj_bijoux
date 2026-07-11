@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -14,8 +16,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "bellaj_bijoux | Luxury Women's Accessories",
-  description: "Handcrafted fine jewelry and women's accessories.",
+  title: "bellaj_bijoux | Ethical Jewelry",
+  description: "Ethical, sustainable, and beautifully crafted jewelry for every occasion.",
 };
 
 export default function RootLayout({
@@ -31,6 +33,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         {children}
         <Toaster />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

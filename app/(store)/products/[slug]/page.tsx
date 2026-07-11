@@ -1,6 +1,21 @@
 import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import { AddToCartButton } from '@/components/cart/AddToCartButton'
+import { Metadata } from 'next'
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params
+  const product = await prisma.product.findUnique({ where: { slug: params.slug } })
+  
+  if (!product) {
+    return { title: 'Product Not Found' }
+  }
+
+  return {
+    title: product.seoTitle || `${product.name} | bellaj_bijoux`,
+    description: product.seoDescription || product.description,
+  }
+}
 
 export default async function ProductPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params
