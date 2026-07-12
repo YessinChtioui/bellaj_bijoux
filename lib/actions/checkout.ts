@@ -19,7 +19,7 @@ export async function createOrderAction(data: CheckoutData) {
       return { error: 'Cart is empty' }
     }
 
-    const order = await prisma.$transaction(async (tx) => {
+    const order = await prisma.$transaction(async (tx: any) => {
       const subtotal = data.items.reduce((sum, item) => sum + (item.price * item.quantity), 0)
       
       const newOrder = await tx.order.create({
