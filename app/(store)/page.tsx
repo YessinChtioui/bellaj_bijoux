@@ -91,7 +91,7 @@ export default async function HomePage() {
 
   return (
     <div>
-      {sections.map((section) => {
+      {sections.map((section: any) => {
         switch (section.type) {
           case 'hero':
             return <HeroSection key={section.id} content={section.content} />
